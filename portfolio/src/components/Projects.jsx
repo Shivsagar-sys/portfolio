@@ -1,149 +1,128 @@
 import { motion } from "framer-motion";
-import {
-  FiGithub,
-  FiExternalLink,
-  FiCpu,
-} from "react-icons/fi";
+import { FiGithub, FiExternalLink } from "react-icons/fi";
 
 const projects = [
   {
-    title: "AI Real-Time GYM Coach",
+    title: "AI Real-time GYM Coach",
     description:
-      "An AI-powered workout coaching application that uses computer vision to analyze exercise movements and provide real-time feedback.",
-    technologies: [
+      "An AI-powered fitness assistant that uses computer vision to detect exercises, count repetitions and provide real-time workout feedback.",
+    tech: [
       "Python",
       "MediaPipe",
+      "OpenCV",
       "Streamlit",
-      "Computer Vision",
-      "AI/ML",
+      "Machine Learning",
     ],
-    github: "https://github.com/Shivsagar-sys/AI-Realtime-GYM-Coach-Web/tree/main/tutorial-info",
+    github: "https://github.com/",
     demo: "#",
   },
+
   {
-    title: "Data Analytics Project",
+    title: "Machine Learning Project",
     description:
-      "A data analytics project focused on exploring datasets, identifying patterns and presenting meaningful insights through visualizations.",
-    technologies: [
+      "A machine learning application focused on data preprocessing, model training, evaluation and prediction.",
+    tech: [
       "Python",
       "Pandas",
+      "Scikit-learn",
       "Matplotlib",
-      "Data Analysis",
     ],
-    github: "https://github.com/Shivsagar-sys/smartcart_clustering_System/blob/main/smartcart.ipynb",
+    github: "https://github.com/",
+    demo: "#",
+  },
+
+  {
+    title: "Data Analytics Dashboard",
+    description:
+      "An interactive dashboard designed to analyze data and present useful insights through visualizations.",
+    tech: [
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Data Visualization",
+    ],
+    github: "https://github.com/",
     demo: "#",
   },
 ];
 
-function Projects() {
+const Projects = () => {
   return (
-    <section id="projects" className="px-6 py-24">
-      <div className="mx-auto max-w-7xl">
+    <div className="mx-auto max-w-7xl px-6 py-24">
 
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center"
-        >
-          <p className="text-cyan-400">My Work</p>
+      <p className="text-center text-cyan-400">
+        My Work
+      </p>
 
-          <h2 className="mt-2 text-4xl font-bold sm:text-5xl">
-            Featured{" "}
-            <span className="text-cyan-400">
-              Projects
-            </span>
-          </h2>
+      <h2 className="mt-2 text-center text-4xl font-bold">
+        Featured Projects
+      </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-slate-400">
-            Some of the projects I have built while learning
-            programming, data analytics and AI/ML.
-          </p>
-        </motion.div>
+      <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 
-        {/* Project Cards */}
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <motion.div
+            key={project.title}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1 }}
+            className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:-translate-y-2 hover:border-cyan-400/40"
+          >
 
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-              }}
-              whileHover={{ y: -8 }}
-              className="group overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 transition hover:border-cyan-400/50"
-            >
+            <div className="mb-6 flex h-40 items-center justify-center rounded-xl bg-slate-900">
+              <span className="text-5xl">🚀</span>
+            </div>
 
-              {/* Project Header */}
-              <div className="flex h-48 items-center justify-center bg-gradient-to-br from-cyan-500/10 to-slate-900">
-                <FiCpu className="text-7xl text-cyan-400 transition duration-300 group-hover:scale-110" />
-              </div>
+            <h3 className="text-xl font-bold">
+              {project.title}
+            </h3>
 
-              {/* Content */}
-              <div className="p-7">
+            <p className="mt-4 flex-1 leading-7 text-slate-400">
+              {project.description}
+            </p>
 
-                <h3 className="text-2xl font-bold">
-                  {project.title}
-                </h3>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {project.tech.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full bg-cyan-400/10 px-3 py-1 text-xs text-cyan-300"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
 
-                <p className="mt-4 leading-7 text-slate-400">
-                  {project.description}
-                </p>
+            <div className="mt-6 flex gap-5">
 
-                {/* Technologies */}
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1 text-sm text-cyan-300"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-sm text-slate-300 hover:text-cyan-400"
+              >
+                <FiGithub />
+                GitHub
+              </a>
 
-                {/* Buttons */}
-                <div className="mt-7 flex gap-4">
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-sm text-slate-300 hover:text-cyan-400"
+              >
+                <FiExternalLink />
+                Live Demo
+              </a>
 
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3 font-medium transition hover:border-cyan-400 hover:text-cyan-400"
-                  >
-                    <FiGithub />
-                    GitHub
-                  </a>
+            </div>
 
-                  {project.demo !== "#" && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 rounded-lg bg-cyan-400 px-5 py-3 font-medium text-slate-950 transition hover:bg-cyan-300"
-                    >
-                      <FiExternalLink />
-                      Live Demo
-                    </a>
-                  )}
-
-                </div>
-
-              </div>
-            </motion.div>
-          ))}
-
-        </div>
+          </motion.div>
+        ))}
 
       </div>
-    </section>
+    </div>
   );
-}
+};
 
 export default Projects;

@@ -9,16 +9,16 @@ function Navbar() {
     ["About", "#about"],
     ["Skills", "#skills"],
     ["Projects", "#projects"],
-    ["Education", "#education"],
-    ["Certificates", "#certificates"],
+    ["Experience", "#experience"],
     ["Contact", "#contact"],
   ];
 
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-slate-950/80 backdrop-blur-lg">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
         <a href="#home" className="text-2xl font-bold">
-          Shiv Sagar<span className="text-cyan-400">.</span>
+          Sagar<span className="text-cyan-400">.</span>
         </a>
 
         <div className="hidden gap-8 md:flex">
@@ -62,5 +62,3 @@ function Navbar() {
 }
 
 export default Navbar;
-
-
